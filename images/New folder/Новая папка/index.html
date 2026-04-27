@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <title>Apdrošināšana</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Apdrošināšana</h1>
+    <p>Drošība un aizsardzība</p>
+</header>
+
+<nav>
+    <button onclick="paradit('veidi')">Apdrošināšanas veidi</button>
+    <button onclick="paradit('kalkulators')">Cenas aprēķins</button>
+</nav>
+
+<section id="veidi" class="active">
+    <h2>Apdrošināšanas veidi</h2>
+
+    <div class="card">
+        <h3>Veselības apdrošināšana</h3>
+        <p>Sedz ārstēšanās un medicīniskos izdevumus.</p>
+    </div>
+
+    <div class="card">
+        <h3>Auto apdrošināšana</h3>
+        <p>Aizsargā transportlīdzekli negadījuma gadījumā.</p>
+    </div>
+
+    <div class="card">
+        <h3>Īpašuma apdrošināšana</h3>
+        <p>Nodrošina mājokļa aizsardzību pret bojājumiem.</p>
+    </div>
+</section>
+
+<section id="kalkulators">
+    <h2>Cenas aprēķins (bez riska faktora)</h2>
+
+    <label>Izvēlies veidu:</label><br>
+    <select id="veids">
+        <option value="0.05">Veselības (5%)</option>
+        <option value="0.07">Auto (7%)</option>
+        <option value="0.04">Īpašuma (4%)</option>
+    </select><br>
+
+    <label>Ievadi summu (€):</label><br>
+    <input type="number" id="summa"><br>
+
+    <button onclick="aprekinat()">Aprēķināt</button>
+
+    <p id="rezultats"></p>
+</section>
+
+<footer>
+    <p>© 2026 Apdrošināšanas projekts</p>
+</footer>
+
+<script>
+function paradit(id) {
+    document.querySelectorAll("section").forEach(function(sec){
+        sec.classList.remove("active");
+    });
+    document.getElementById(id).classList.add("active");
+}
+
+function aprekinat() {
+    let summa = document.getElementById("summa").value;
+    let procents = document.getElementById("veids").value;
+
+    if(summa === "" || summa <= 0){
+        document.getElementById("rezultats").innerHTML = "Ievadi pareizu summu!";
+        return;
+    }
+
+    let cena = summa * procents;
+    document.getElementById("rezultats").innerHTML =
+        "Apdrošināšanas cena: " + cena.toFixed(2) + " €";
+}
+</script>
+
+</body>
+</html>

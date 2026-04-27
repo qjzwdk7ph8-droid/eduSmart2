@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <title>Apdrošināšana</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Apdrošināšana</h1>
+    <p>Drošība un aizsardzība Tavai nākotnei</p>
+</header>
+
+<nav>
+    <a href="#veidi">Apdrošināšanas veidi</a>
+    <a href="#kalkulators">Cenas aprēķins</a>
+</nav>
+
+<section id="veidi">
+    <h2>Apdrošināšanas veidi</h2>
+
+    <div class="card">
+        <h3>Veselības apdrošināšana</h3>
+        <p>Sedz medicīniskos izdevumus, ārsta apmeklējumus un ārstēšanu.</p>
+    </div>
+
+    <div class="card">
+        <h3>Auto apdrošināšana</h3>
+        <p>Aizsargā transportlīdzekli pret bojājumiem, zādzību un negadījumiem.</p>
+    </div>
+
+    <div class="card">
+        <h3>Īpašuma apdrošināšana</h3>
+        <p>Nodrošina mājas vai dzīvokļa aizsardzību pret ugunsgrēku, plūdiem un citiem riskiem.</p>
+    </div>
+
+</section>
+
+<section id="kalkulators">
+    <h2>Cenas aprēķins (bez riska faktora)</h2>
+
+    <label for="summa">Ievadi apdrošināšanas summu (€):</label>
+    <input type="number" id="summa" placeholder="Piemēram: 10000">
+
+    <button onclick="aprekinat()">Aprēķināt cenu</button>
+
+    <p id="rezultats"></p>
+</section>
+
+<footer>
+    <p>© 2026 Apdrošināšanas projekts</p>
+</footer>
+
+<script>
+function aprekinat() {
+    let summa = document.getElementById("summa").value;
+    
+    if(summa <= 0 || summa === "") {
+        document.getElementById("rezultats").innerHTML = "Lūdzu ievadiet korektu summu!";
+        return;
+    }
+
+    // Cena bez riska – 5% no summas
+    let cena = summa * 0.05;
+
+    document.getElementById("rezultats").innerHTML = 
+        "Apdrošināšanas cena: " + cena.toFixed(2) + " €";
+}
+</script>
+
+</body>
+</html>

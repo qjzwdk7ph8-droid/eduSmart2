@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <title>Kursi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif; 
+      color: #1f2937; 
+      padding: 2rem;
+      background: #f9f9f9;
+    }
+    h1 { color: #4f73ff; margin-bottom: 1rem; text-align: center; }
+    .course {
+      background: white;
+      padding: 1rem;
+      margin-bottom: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .course img {
+      width: 150px;       /* уменьшаем картинки */
+      height: auto;
+      border-radius: 12px;
+    }
+    .course-info {
+      flex: 1;
+    }
+    .course-info h2 {
+      margin-bottom: 0.5rem;
+      color: #4f73ff;
+    }
+    .course-info p {
+      margin-bottom: 0;
+      line-height: 1.4;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 12px 24px;
+      background: #4f73ff;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      text-align: center;
+    }
+    .back-link:hover { opacity: 0.8; }
+    /* Адаптивность */
+    @media (max-width: 768px) {
+      .course {
+        flex-direction: column;
+        text-align: center;
+      }
+      .course img {
+        width: 80%;
+        max-width: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Kursi</h1>
+
+  <div class="course">
+    <img src="images/math.jpg" alt="Matemātika">
+    <div class="course-info">
+      <h2>Matemātika</h2>
+      <p>Šis kurss palīdzēs uzlabot matemātikas prasmes. Te būs vingrinājumi, testi un praktiski piemēri.</p>
+    </div>
+  </div>
+
+  <div class="course">
+    <img src="images/english.jpg" alt="Angļu valoda">
+    <div class="course-info">
+      <h2>Angļu valoda</h2>
+      <p>Apgūsti angļu valodu interaktīvā veidā. Kurss ietver gramatiku, vārdu krājumu un sarunvalodu.</p>
+    </div>
+  </div>
+
+  <div class="course">
+    <img src="images/code.jpg" alt="Programmēšana">
+    <div class="course-info">
+      <h2>Programmēšana</h2>
+      <p>Mācies programmēt, izmantojot vienkāršus un saprotamus piemērus. Kurss piemērots iesācējiem.</p>
+    </div>
+  </div>
+
+  <div class="course">
+    <img src="images/science.jpg" alt="Dabas zinātnes">
+    <div class="course-info">
+      <h2>Dabas zinātnes</h2>
+      <p>Izpēti fizikas, ķīmijas un bioloģijas pamatus ar interesantiem eksperimentiem un uzdevumiem.</p>
+    </div>
+  </div>
+
+  <a href="index.html" class="back-link">Atpakaļ uz sākumu</a>
+
+</body>
+</html>
